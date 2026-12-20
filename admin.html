@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel - MONI'S STORE</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Arial}body{background:#080808;color:#fff;padding:15px;max-width:620px;margin:0 auto}
+h1{text-align:center;color:#FFD700;font-size:26px}h1 span{color:#D50000}
+.login{text-align:center;background:#111;padding:30px;border-radius:20px;margin-top:40px;border:1px solid #D4AF37}
+input,select{width:100%;padding:13px;margin:7px 0;border-radius:12px;border:1px solid #333;background:#1a1a1a;color:#fff}
+button{width:100%;padding:14px;border:none;border-radius:12px;font-weight:900;cursor:pointer}
+.btn-gold{background:linear-gradient(135deg,#FFD700,#D4AF37);color:#000}
+.btn-red{background:#D50000;color:#fff}
+.btn-green{background:#25D366;color:#fff}
+.btn-dark{background:#333;color:#fff;padding:10px;width:auto}
+.card{background:#111;padding:14px;border-radius:16px;margin:12px 0;display:flex;gap:12px;align-items:center;border:1px solid #333}
+.card img{width:70px;height:70px;object-fit:cover;border-radius:10px}
+.card b{flex:1;font-size:14px}
+.btn-del{background:#D50000;color:#fff;padding:8px 12px;width:auto}
+.btn-edit{background:#D4AF37;color:#000;padding:8px 12px;width:auto;margin-right:5px}
+label{font-size:13px;color:#FFD700;font-weight:700}
+.cuenta-box{background:#111;border:1px dashed #D4AF37;border-radius:16px;padding:15px;margin:15px 0}
+hr{border:1px solid #222;margin:18px 0}
+</style>
+</head>
+<body>
+<div id="login" class="login">
+<div style="font-size:50px">M</div>
+<h1>MONI'S <span>STORE</span></h1><p style="color:#aaa">Panel de la tienda - Solo Mony</p>
+<input type="password" id="clave" placeholder="Clave de acceso">
+<button class="btn-gold" onclick="entrar()">ENTRAR</button>
+<p style="font-size:12px;color:#888">Clave de prueba: mony123 - Cámbiala abajo en el código</p>
+</div>
+
+<div id="panel" style="display:none">
+<h1>🛍️ Mis Productos</h1>
+<p style="text-align:center;color:#aaa">Agrega ropa sin tocar código</p>
+
+<label>Nombre del producto *</label>
+<input id="nombre" placeholder="Ej. Chompa Americana Mujer">
+<label>Precio *</label>
+<input id="precio" type="number" placeholder="Ej. 15">
+<label>Precio antes (oferta, opcional)</label>
+<input id="precioAntes" type="number" placeholder="Ej. 22 - Déjalo vacío si no hay oferta">
+<label>Talla *</label>
+<input id="talla" placeholder="Ej. M, L, 38, 6 años">
+<label>Categoría *</label>
+<select id="cat">
+<option value="mujer">👩 Mujer</option>
+<option value="hombre">👨 Hombre</option>
+<option value="zapatos">👟 Zapatos</option>
+<option value="usada-mujer">♻️ Usada - Mujer</option>
+<option value="usada-hombre">♻️ Usada - Hombre</option>
+<option value="usada-ninos">♻️ Usada - Niños</option>
+</select>
+<label>Link de la foto *</label>
+<input id="img" placeholder="Pega aquí el link de la foto">
+<button class="btn-gold" onclick="guardar()">+ AGREGAR PRODUCTO A LA TIENDA</button>
+<p style="font-size:12px;color:#888;text-align:center">Tip: Sube la foto a postimages.org o Google Drive y pega el link aquí.</p>
+
+<div class="cuenta-box">
+<h3 style="color:#FFD700;margin:0">💳 Cuenta para transferencia</h3>
+<p style="font-size:13px;color:#aaa">Si la agregas, sale en el carrito. Si la quitas, no sale. Tú decides.</p>
+<input id="banco" placeholder="Banco Ej. Pichincha">
+<input id="numeroCuenta" placeholder="Número de cuenta Ej. 2200000000">
+<input id="nombreCuenta" placeholder="A nombre de Ej. Mony Store">
+<button class="btn-gold" onclick="guardarCuenta()">GUARDAR CUENTA</button>
+<button class="btn-red" onclick="quitarCuenta()" style="margin-top:8px">QUITAR CUENTA DE LA TIENDA 🗑️</button>
+<div id="cuentaActual" style="font-size:13px;color:#ccc;margin-top:10px"></div>
+</div>
+
+<hr><h3>Lista actual en la tienda:</h3><div id="lista"></div>
+<button class="btn-green" onclick="verTienda()">VER MI TIENDA 👀</button>
+<p style="text-align:center;font-size:12px;color:#888;margin-top:15px">Hecho con 💚 por KDIL LABS | EEUU - ECUADOR</p>
+</div>
+
+<script>
+function entrar(){ if(document.getElementById("clave").value==="mony123"){ document.getElementById("login").style.display="none"; document.getElementById("panel").style.display="block"; listar(); mostrarCuenta(); } else alert("Clave incorrecta"); }
+function getP(){ try{ return JSON.parse(localStorage.getItem("monis_productos")||"null") || [
+{nombre:"Chompa Americana Mujer",precio:15,precioAntes:22,cat:"mujer",talla:"M",img:"https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600",estado:"disponible"},
+{nombre:"Jean Americano Hombre",precio:18,precioAntes:0,cat:"hombre",talla:"32",img:"https://images.unsplash.com/photo-1542272604-787c3835535d?w=600",estado:"disponible"},
+{nombre:"Zapatos Nike - Talla 38",precio:25,precioAntes:35,cat:"zapatos",talla:"38",img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600",estado:"disponible"},
+]; }catch(e){ return []; } }
+function setP(p){ localStorage.setItem("monis_productos", JSON.stringify(p)); }
+function guardar(){
+const n=document.getElementById("nombre").value, pr=document.getElementById("precio").value, pa=document.getElementById("precioAntes").value, ta=document.getElementById("talla").value, c=document.getElementById("cat").value, im=document.getElementById("img").value;
+if(!n||!pr||!ta||!im) return alert("Llena nombre, precio, talla y foto");
+const p=getP(); p.push({nombre:n,precio:Number(pr),precioAntes:Number(pa||0),cat:c,talla:ta,img:im,estado:"disponible"}); setP(p);
+document.getElementById("nombre").value=""; document.getElementById("precio").value=""; document.getElementById("precioAntes").value=""; document.getElementById("talla").value=""; document.getElementById("img").value="";
+listar(); alert("✅ Producto agregado a la tienda");
+}
+function listar(){
+const lista=document.getElementById("lista"); const p=getP();
+lista.innerHTML = p.length===0 ? "<p style='text-align:center;color:#888'>Aún no hay productos.</p>" : "";
+p.forEach((prod,i)=>{
+lista.innerHTML+=`<div class="card"><img src="${prod.img}"><b>${prod.nombre}<br><span style="color:#FFD700">$${prod.precio}</span> • ${prod.cat} • Talla ${prod.talla}<br><span style="font-size:12px;color:${prod.estado==="agotado"?"#ff6b6b":"#00c853"}">${prod.estado==="agotado"?"● AGOTADO":"● DISPONIBLE"}</span></b><div><button class="btn-edit" onclick="editar(${i})">✏️ Precio</button><button class="btn-edit" onclick="cambiarEstado(${i})" style="background:#fff">🔄 Agotado</button><button class="btn-del" onclick="borrar(${i})">🗑️</button></div></div>`;
+});
+}
+function borrar(i){ if(confirm("¿Borrar este producto?")){ const p=getP(); p.splice(i,1); setP(p); listar(); } }
+function editar(i){ const p=getP(); const nuevo=prompt("Nuevo precio para "+p[i].nombre, p[i].precio); if(nuevo){ p[i].precio=Number(nuevo); setP(p); listar(); } }
+function cambiarEstado(i){ const p=getP(); p[i].estado = p[i].estado==="agotado" ? "disponible" : "agotado"; setP(p); listar(); }
+function guardarCuenta(){ const b=document.getElementById("banco").value, nu=document.getElementById("numeroCuenta").value, no=document.getElementById("nombreCuenta").value; if(!b||!nu) return alert("Pon banco y número"); localStorage.setItem("monis_cuenta", JSON.stringify({banco:b,numero:nu,nombre:no})); mostrarCuenta(); alert("✅ Cuenta guardada, ya sale en el carrito"); }
+function quitarCuenta(){ localStorage.removeItem("monis_cuenta"); mostrarCuenta(); alert("Cuenta quitada de la tienda"); }
+function mostrarCuenta(){ const c=JSON.parse(localStorage.getItem("monis_cuenta")||"null"); document.getElementById("cuentaActual").innerHTML = c ? `Cuenta actual: <b>${c.banco} - ${c.numero} - ${c.nombre}</b>` : "No hay cuenta puesta. La transferencia se coordina por WhatsApp."; }
+function verTienda(){ window.open("index.html","_blank"); }
+</script>
+</body></html>
