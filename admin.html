@@ -23,10 +23,45 @@ const DEFAULT=[
 {nombre:"Jeans Americanos Hombre",precio:18,cat:"hombre",img:"https://images.pexels.com/photos/1082529/pexels-photo-1082529.jpeg?w=600"},
 {nombre:"Zapatos Deportivos",precio:25,cat:"zapatos",img:"https://images.pexels.com/photos/2529148/pexels-photo-2529148.jpeg?w=600"}];
 let fotoActual="";
-function entrar(){if(document.getElementById("pass").value==="mony123"){document.getElementById("login").style.display="none";document.getElementById("panel").style.display="block";mostrar()}else{alert("Clave incorrecta")}}
-function leerFoto(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(){fotoActual=r.result;let p=document.getElementById("prev");p.src=fotoActual;p.style.display="block"};r.readAsDataURL(f)}
+function entrar(){if(document.getElementById("pass").value==="mony123"){document.getElementById("login").style.display="none";document.getElementById("panel").style.display="block";mostrar()}else{alert("Clave incorrecta, es mony123")}}
+function leerFoto(e){
+  let f=e.target.files[0]; if(!f) return;
+  let r=new FileReader();
+  r.onload=function(){
+    let img=new Image();
+    img.onload=function(){
+      let c=document.createElement("canvas");
+      let max=800; let w=img.width, h=img.height;
+      if(w>max){h=h*max/w; w=max;}
+      c.width=w; c.height=h;
+      c.getContext("2d").drawImage(img,0,0,w,h);
+      fotoActual=c.toDataURL("image/jpeg",0.7);
+      let p=document.getElementById("prev"); p.src=fotoActual; p.style.display="block";
+    };
+    img.src=r.result;
+  };
+  r.readAsDataURL(f);
+}
 function getP(){try{let s=localStorage.getItem("mony_productos");let p=s?JSON.parse(s):null;if(p&&p.length>0)return p}catch(e){}return DEFAULT}
-function guardar(){let n=document.getElementById("nombre").value;let pr=document.getElementById("precio").value;let c=document.getElementById("cat").value;if(!n||!pr){alert("Falta nombre o precio");return}if(!fotoActual){alert("Tómale una foto primero 📸");return}let arr=getP();arr.push({nombre:n,precio:Number(pr),cat:c,img:fotoActual});localStorage.setItem("mony_productos",JSON.stringify(arr));alert("✅ Guardado!");document.getElementById("nombre").value="";document.getElementById("precio").value="";fotoActual="";document.getElementById("prev").style.display="none";mostrar()}
+function guardar(){
+  try{
+    let n=document.getElementById("nombre").value;
+    let pr=document.getElementById("precio").value;
+    let c=document.getElementById("cat").value;
+    if(!n||!pr){alert("Falta nombre o precio");return}
+    if(!fotoActual){alert("Tómale una foto primero 📸");return}
+    let arr=getP();
+    arr.push({nombre:n,precio:Number(pr),cat:c,img:fotoActual});
+    localStorage.setItem("mony_productos",JSON.stringify(arr));
+    alert("✅ Guardado!");
+    document.getElementById("nombre").value="";
+    document.getElementById("precio").value="";
+    fotoActual="";
+    document.getElementById("prev").style.display="none";
+    document.getElementById("fotoInput").value="";
+    mostrar();
+  }catch(err){ alert("No se pudo guardar, la memoria está llena. Borra un producto viejo y vuelve a intentar. Error: "+err.message); }
+}
 function borrar(i){let a=getP();a.splice(i,1);localStorage.setItem("mony_productos",JSON.stringify(a));mostrar()}
 function restaurar(){localStorage.setItem("mony_productos",JSON.stringify(DEFAULT));mostrar();alert("Restaurado")}
 function mostrar(){let a=getP();document.getElementById("n").innerText=a.length;document.getElementById("lista").innerHTML=a.map((p,i)=>`<div class="card"><img src="${p.img}"><div style="flex:1"><b>${p.nombre}</b><br>$${p.precio} - ${p.cat}</div><button onclick="borrar(${i})" style="width:auto;background:#ff4444;color:#fff;padding:8px 12px;border:none;border-radius:8px">🗑️</button></div>`).join("")}
