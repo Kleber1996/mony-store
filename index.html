@@ -3,37 +3,48 @@
 <title>MONI'S STORE | Ropa Americana en Quito</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#000;color:#fff}
-header{position:sticky;top:0;z-index:10;background:#000;border-bottom:2px solid #d4af37;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
-.logo{width:52px;height:52px;border-radius:12px;background:linear-gradient(180deg,#FFD700 33%,#0057B8 33%,#0057B8 66%,#D80027 66%);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:#fff;text-shadow:0 2px 0 #000;border:2px solid #d4af37;overflow:hidden;position:relative;padding:0}
-.logo img{width:100%;height:100%;object-fit:contain;background:#fff;padding:3px}
-.h-t{font-size:19px;font-weight:900;letter-spacing:1px}.h-t span{color:#d4af37}.h-s{font-size:10px;color:#ccc}
-.cart-btn{background:#d4af37;color:#000;border:none;padding:9px 12px;border-radius:20px;font-weight:900;cursor:pointer}
-.hero{text-align:center;padding:28px 14px;background:linear-gradient(180deg,#1a1a1a,#000)}
-.hero h1{font-size:30px;line-height:1.1}.hero h1 span{color:#d4af37}
-.hero p{color:#ccc;margin:10px 0 18px;font-size:14px}
-.btn{display:inline-block;padding:12px 20px;border-radius:25px;font-weight:900;text-decoration:none;font-size:14px;margin:4px}
-.btn-g{background:#d4af37;color:#000}.btn-w{background:#25D366;color:#fff}
-.badges{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:14px}
-.badges span{background:#1a1a1a;border:1px solid #333;padding:6px 10px;border-radius:20px;font-size:11px}
-.filtro{display:flex;gap:8px;overflow-x:auto;padding:14px;justify-content:flex-start}
-.filtro button,.sub button{white-space:nowrap;padding:9px 16px;border-radius:20px;border:1px solid #444;background:#111;color:#fff;cursor:pointer;font-weight:700}
-.filtro button.on,.sub button.on{background:#d4af37;color:#000;border-color:#d4af37}
-.sub{display:none;gap:8px;padding:0 14px 10px;flex-wrap:wrap}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px 20px}
-.card{background:#111;border:1px solid #222;border-radius:14px;overflow:hidden}
-.card img{width:100%;height:200px;object-fit:cover;display:block;cursor:pointer}
-.card-b{padding:10px}.card-b b{font-size:13px;display:block;min-height:32px}.pr{color:#d4af37;font-size:18px;font-weight:900;margin:6px 0}.tag{font-size:10px;background:#d4af37;color:#000;padding:3px 7px;border-radius:10px;font-weight:900}
-.add{width:100%;background:#d4af37;border:none;padding:10px;border-radius:10px;font-weight:900;cursor:pointer}
-.foto{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:99;flex-direction:column;padding:16px}
-.foto img{max-width:95%;max-height:75vh;border-radius:12px}.foto p{margin:10px 0}.foto button{background:#fff;border:none;padding:10px 20px;border-radius:20px;font-weight:900}
-.cart{position:fixed;right:10px;top:70px;width:330px;max-width:92vw;background:#111;border:2px solid #d4af37;border-radius:14px;padding:14px;display:none;z-index:99;max-height:85vh;overflow:auto}
-.cart input,.cart select{width:100%;padding:10px;margin:5px 0;border-radius:8px;border:1px solid #444;background:#000;color:#fff}
-.pedir{width:100%;background:#25D366;border:none;padding:13px;border-radius:10px;font-weight:900;font-size:15px;margin-top:8px;cursor:pointer}
-footer{text-align:center;padding:20px;color:#888;font-size:12px}
+body{background:#000;color:#fff;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 20% 20%,rgba(212,175,55,.25),transparent 40%),radial-gradient(circle at 80% 80%,rgba(212,175,55,.2),transparent 40%),linear-gradient(180deg,#0a0a0a,#000);z-index:-1}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes shine{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes glow{0%,100%{box-shadow:0 0 10px #d4af37}50%{box-shadow:0 0 25px #FFD700}}
+.marquee{background:linear-gradient(90deg,#d4af37,#FFD700,#d4af37);color:#000;overflow:hidden;white-space:nowrap;font-weight:900;font-size:12px;padding:7px 0}
+.marquee div{display:inline-block;animation:marquee 18s linear infinite}
+header{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.9);backdrop-filter:blur(10px);border-bottom:2px solid #d4af37;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
+.logo{width:58px;height:58px;border-radius:16px;background:linear-gradient(180deg,#FFD700,#d4af37);display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;color:#000;border:2px solid #fff;overflow:hidden;animation:float 3s ease-in-out infinite;box-shadow:0 0 20px rgba(212,175,55,.6)}
+.logo img{width:100%;height:100%;object-fit:cover;background:#fff}
+.h-t{font-size:20px;font-weight:900;letter-spacing:1px}.h-t span{color:#d4af37}.h-s{font-size:10px;color:#ccc}
+.cart-btn{background:linear-gradient(90deg,#d4af37,#FFD700);color:#000;border:none;padding:10px 14px;border-radius:25px;font-weight:900;cursor:pointer;animation:glow 2s infinite}
+.hero{text-align:center;padding:30px 14px 20px}
+.hero h1{font-size:32px;line-height:1.05;background:linear-gradient(90deg,#fff,#FFD700,#fff,#d4af37);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shine 3s linear infinite}
+.hero p{color:#ddd;margin:12px 0 18px;font-size:14px}
+.btn{display:inline-block;padding:13px 22px;border-radius:30px;font-weight:900;text-decoration:none;font-size:14px;margin:5px;transition:.3s}
+.btn-g{background:linear-gradient(90deg,#d4af37,#FFD700);color:#000;box-shadow:0 5px 20px rgba(212,175,55,.4)}
+.btn-g:active,.btn-w:active{transform:scale(.95)}
+.btn-w{background:#25D366;color:#fff}
+.badges{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:16px}
+.badges span{background:rgba(255,255,255,.08);border:1px solid #d4af37;padding:7px 11px;border-radius:20px;font-size:11px}
+.filtro{display:flex;gap:8px;overflow-x:auto;padding:16px}
+.filtro button,.sub button{white-space:nowrap;padding:10px 18px;border-radius:25px;border:1px solid #555;background:#111;color:#fff;cursor:pointer;font-weight:800}
+.filtro button.on,.sub button.on{background:linear-gradient(90deg,#d4af37,#FFD700);color:#000;border-color:#FFD700;box-shadow:0 0 15px rgba(212,175,55,.7)}
+.sub{display:none;gap:8px;padding:0 14px 12px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 12px 20px}
+.card{background:linear-gradient(180deg,#1a1a1a,#0d0d0d);border:1px solid #333;border-radius:18px;overflow:hidden;animation:float 5s ease-in-out infinite;transition:.3s}
+.card:active{transform:scale(.97);border-color:#d4af37}
+.card img{width:100%;height:210px;object-fit:cover;display:block;cursor:pointer}
+.card-b{padding:12px}.card-b b{font-size:13px;display:block;min-height:34px}.pr{color:#FFD700;font-size:20px;font-weight:900;margin:6px 0;text-shadow:0 0 10px rgba(255,215,0,.5)}.tag{font-size:10px;background:#d4af37;color:#000;padding:4px 8px;border-radius:10px;font-weight:900}
+.add{width:100%;background:linear-gradient(90deg,#d4af37,#FFD700);border:none;padding:11px;border-radius:12px;font-weight:900;cursor:pointer}
+.foto{position:fixed;inset:0;background:rgba(0,0,0,.95);display:none;align-items:center;justify-content:center;z-index:99;flex-direction:column;padding:16px}
+.foto img{max-width:95%;max-height:75vh;border-radius:14px;border:2px solid #d4af37}.foto p{margin:12px 0}.foto button{background:#fff;border:none;padding:11px 22px;border-radius:20px;font-weight:900}
+.cart{position:fixed;right:10px;top:72px;width:335px;max-width:92vw;background:#111;border:2px solid #d4af37;border-radius:16px;padding:14px;display:none;z-index:99;max-height:85vh;overflow:auto;box-shadow:0 0 30px rgba(212,175,55,.4)}
+.cart input,.cart select{width:100%;padding:11px;margin:5px 0;border-radius:10px;border:1px solid #444;background:#000;color:#fff}
+.pedir{width:100%;background:#25D366;border:none;padding:14px;border-radius:12px;font-weight:900;font-size:15px;margin-top:8px;cursor:pointer}
+footer{text-align:center;padding:22px;color:#888;font-size:12px;border-top:1px solid #222}
 </style></head><body>
-<header><div style="display:flex;gap:10px;align-items:center"><div class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e8/Coat_of_arms_of_Ecuador.svg"></div><div><div class="h-t">MONI'S <span>STORE</span></div><div class="h-s">ROPA AMERICANA • QUITO 🇪🇨</div></div></div><button class="cart-btn" onclick="toggleCart()">🛒 Carrito (<span id="nc">0</span>)</button></header>
-<div class="hero"><h1>ROPA AMERICANA<br><span>QUE SE VE CARA</span><br>SIN PAGAR CARO</h1><p>Desde $5 en Quito • Envío a todo Ecuador • Calderón GRATIS</p><a class="btn btn-g" href="#tienda">VER ROPA 👇</a><a class="btn btn-w" href="https://wa.me/593985578025?text=Hola%20MONI'S%20STORE%20quiero%20ver%20ropa">HABLAR CON EL BOT 💬</a><div class="badges"><span>🔥 NUEVO INGRESO</span><span>🚚 ENVÍO TODO ECUADOR</span><span>✅ CALDERÓN GRATIS</span></div></div>
+<div class="marquee"><div>🔥 ENVÍO GRATIS EN CALDERÓN &nbsp;•&nbsp; 🇪🇨 ROPA AMERICANA EN QUITO &nbsp;•&nbsp; 💰 DESDE $5 &nbsp;•&nbsp; 🚚 ENVÍO A TODO ECUADOR &nbsp;•&nbsp; 🔥 ENVÍO GRATIS EN CALDERÓN &nbsp;•&nbsp; 🇪🇨 ROPA AMERICANA EN QUITO &nbsp;•&nbsp; 💰 DESDE $5 &nbsp;•&nbsp; 🚚 ENVÍO A TODO ECUADOR &nbsp;•&nbsp; </div></div>
+<header><div style="display:flex;gap:10px;align-items:center"><div class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e8/Coat_of_arms_of_Ecuador.svg" onerror="this.style.display='none';this.parentElement.innerHTML='M';this.parentElement.style.color='#000'"></div><div><div class="h-t">MONI'S <span>STORE</span></div><div class="h-s">ROPA AMERICANA • QUITO 🇪🇨</div></div></div><button class="cart-btn" onclick="toggleCart()">🛒 Carrito (<span id="nc">0</span>)</button></header>
+<div class="hero"><h1>ROPA AMERICANA<br>QUE SE VE CARA<br>SIN PAGAR CARO</h1><p>Desde $5 en Quito • Envío a todo Ecuador • Calderón GRATIS 🇪🇨</p><a class="btn btn-g" href="#tienda">VER ROPA 👇</a><a class="btn btn-w" href="https://wa.me/593985578025?text=Hola%20MONI'S%20STORE%20quiero%20ver%20ropa">HABLAR CON EL BOT 💬</a><div class="badges"><span>🔥 NUEVO INGRESO</span><span>🚚 ENVÍO TODO ECUADOR</span><span>✅ CALDERÓN GRATIS</span><span>⭐ CALIDAD PREMIUM</span></div></div>
 <div id="tienda" class="filtro"><button class="on" onclick="filtrar('todos',this)">Todo</button><button onclick="filtrar('mujer',this)">Mujer</button><button onclick="filtrar('hombre',this)">Hombre</button><button onclick="filtrar('zapatos',this)">Zapatos</button><button onclick="filtrar('usada',this)">Ropa Usada</button></div>
 <div class="sub" id="subUsada"><button onclick="filtrarUsada('usada-mujer',this)">👩 Mujer</button><button onclick="filtrarUsada('usada-hombre',this)">👨 Hombre</button><button onclick="filtrarUsada('usada-ninos',this)">🧒 Niños</button></div>
 <div class="grid" id="grid"></div>
@@ -41,7 +52,7 @@ footer{text-align:center;padding:20px;color:#888;font-size:12px}
 <div class="cart" id="cart"><h3>🛒 Tu Carrito</h3><div id="items"></div><hr><b>Subtotal: $<span id="sub">0</span></b><br><small>Envío: <span id="envTxt">Calderón GRATIS</span></small><br><b>Total: $<span id="tot">0</span></b><br><br>
 <select id="prov" onchange="calcEnvio()"><option value="Pichincha">Pichincha</option><option value="Guayas">Guayas</option><option value="Azuay">Azuay</option><option value="Otra">Otra Provincia</option></select>
 <input id="sector" placeholder="Sector / Barrio Ej: Calderón" oninput="calcEnvio()"><input id="calles" placeholder="Calle principal y secundaria"><input id="ref" placeholder="Referencia Ej: Frente al parque"><input id="nombre" placeholder="Tu nombre">
-<button class="pedir" onclick="pedirWhatsApp()">PEDIR POR WHATSAPP 🟢</button><button onclick="vaciar()" style="width:100%;margin-top:8px;background:#333;color:#fff;border:none;padding:9px;border-radius:8px">Vaciar carrito</button></div>
+<button class="pedir" onclick="pedirWhatsApp()">PEDIR POR WHATSAPP 🟢</button><button onclick="vaciar()" style="width:100%;margin-top:8px;background:#333;color:#fff;border:none;padding:10px;border-radius:10px">Vaciar carrito</button></div>
 <footer>MONI'S STORE • Quito - Ecuador 🇪🇨<br>Hecho con ❤️ por KDIL LABS<br><a href="admin.html" style="color:#666">Panel Mony</a></footer>
 <script>
 const DEFAULT=[
@@ -62,6 +73,4 @@ function upd(){document.getElementById("nc").innerText=carrito.length;let h="";l
 function calcEnvio(){let prov=document.getElementById("prov").value;let sec=(document.getElementById("sector").value||"").toLowerCase();let s=Number(document.getElementById("sub").innerText||0);let e=3;if(sec.includes("calder")){e=0}if(prov!=="Pichincha"&&e!==0){e=5}document.getElementById("envTxt").innerText=e===0?"Calderón GRATIS":"$"+e;document.getElementById("tot").innerText=s+e}
 function toggleCart(){let c=document.getElementById("cart");c.style.display=c.style.display==="block"?"none":"block";upd()}
 function vaciar(){carrito=[];localStorage.setItem("mony_carrito","[]");upd()}
-function pedirWhatsApp(){if(carrito.length===0){alert("Carrito vacío");return}let prov=document.getElementById("prov").value;let sec=document.getElementById("sector").value;let calles=document.getElementById("calles").value;let ref=document.getElementById("ref").value;let nom=document.getElementById("nombre").value;let t="Hola MONI'S STORE quiero pedir:%0A";carrito.forEach(p=>{t+=`• ${p.nombre} - $${p.precio}%0A`});t+=`%0ATotal: $${document.getElementById("tot").innerText}%0AProvincia: ${prov}%0ASector: ${sec}%0ACalles: ${calles}%0AReferencia: ${ref}%0ANombre: ${nom}`;window.open("https://wa.me/593985578025?text="+t,"_blank")}
-mostrar();upd();
-</script></body></html>
+function pedirWhatsApp(){if(carrito.length===0){alert("Carrito vacío");return}let prov=document.getElementById("prov").value;let sec=document.getElementById("sector").value;let calles=document.getElementById("calles").value;
