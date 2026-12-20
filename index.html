@@ -4,32 +4,34 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{background:#000;color:#fff;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.88),rgba(0,0,0,.92)),url('https://images.pexels.com/photos/466685/pexels-photo-466685.jpeg?w=1200'),url('https://images.pexels.com/photos/2108831/pexels-photo-2108831.jpeg?w=1200');background-size:cover;background-position:center;background-blend-mode:overlay;z-index:-1}
-body:after{content:"";position:fixed;inset:0;background:radial-gradient(circle at 20% 20%,rgba(212,175,55,.22),transparent 40%),radial-gradient(circle at 80% 80%,rgba(0,87,184,.25),transparent 40%);z-index:-1;pointer-events:none}
+.fondo{position:fixed;inset:0;z-index:-1;background:url('fondo.jpg') center/cover no-repeat;opacity:.15}
+.fondo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 50%,#000 100%)}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes shine{0%{background-position:-200% 0}100%{background-position:200% 0}}
 @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 @keyframes glow{0%,100%{box-shadow:0 0 10px #d4af37}50%{box-shadow:0 0 25px #FFD700}}
 .marquee{background:linear-gradient(90deg,#d4af37,#FFD700,#d4af37);color:#000;overflow:hidden;white-space:nowrap;font-weight:900;font-size:12px;padding:7px 0}
 .marquee div{display:inline-block;animation:marquee 18s linear infinite}
-header{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.9);backdrop-filter:blur(10px);border-bottom:2px solid #d4af37;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
+header{position:sticky;top:0;z-index:20;background:#000;border-bottom:2px solid #d4af37;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
 .logo{width:58px;height:58px;border-radius:16px;background:linear-gradient(180deg,#FFD700 33%,#0057B8 33%,#0057B8 66%,#D80027 66%);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#fff;text-shadow:0 2px 4px #000;border:2px solid #fff;overflow:hidden;animation:float 3s ease-in-out infinite;box-shadow:0 0 20px rgba(212,175,55,.6)}
 .h-t{font-size:20px;font-weight:900;letter-spacing:1px}.h-t span{color:#d4af37}.h-s{font-size:10px;color:#ccc}
 .cart-btn{background:linear-gradient(90deg,#d4af37,#FFD700);color:#000;border:none;padding:10px 14px;border-radius:25px;font-weight:900;cursor:pointer;animation:glow 2s infinite}
-.hero{text-align:center;padding:30px 14px 20px}
+.hero{position:relative;text-align:center;padding:0;overflow:hidden;border-radius:0 0 20px 20px}
+.hero-img{width:100%;height:280px;object-fit:cover;display:block}
+.hero-txt{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.85));display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
 .hero h1{font-size:32px;line-height:1.05;background:linear-gradient(90deg,#fff,#FFD700,#fff,#d4af37);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shine 3s linear infinite}
-.hero p{color:#ddd;margin:12px 0 18px;font-size:14px}
+.hero p{color:#fff;margin:12px 0 18px;font-size:14px;text-shadow:0 2px 8px #000}
 .btn{display:inline-block;padding:13px 22px;border-radius:30px;font-weight:900;text-decoration:none;font-size:14px;margin:5px}
-.btn-g{background:linear-gradient(90deg,#d4af37,#FFD700);color:#000;box-shadow:0 5px 20px rgba(212,175,55,.4)}
+.btn-g{background:linear-gradient(90deg,#d4af37,#FFD700);color:#000}
 .btn-w{background:#25D366;color:#fff}
 .badges{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:16px}
-.badges span{background:rgba(0,0,0,.6);border:1px solid #d4af37;padding:7px 11px;border-radius:20px;font-size:11px}
+.badges span{background:rgba(0,0,0,.7);border:1px solid #d4af37;padding:7px 11px;border-radius:20px;font-size:11px;color:#fff}
 .filtro{display:flex;gap:8px;overflow-x:auto;padding:16px}
 .filtro button,.sub button{white-space:nowrap;padding:10px 18px;border-radius:25px;border:1px solid #555;background:#111;color:#fff;cursor:pointer;font-weight:800}
-.filtro button.on,.sub button.on{background:linear-gradient(90deg,#d4af37,#FFD700);color:#000;border-color:#FFD700;box-shadow:0 0 15px rgba(212,175,55,.7)}
+.filtro button.on,.sub button.on{background:linear-gradient(90deg,#d4af37,#FFD700);color:#000;border-color:#FFD700}
 .sub{display:none;gap:8px;padding:0 14px 12px;flex-wrap:wrap}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 12px 20px}
-.card{background:linear-gradient(180deg,rgba(26,26,26,.95),rgba(13,13,13,.95));border:1px solid #333;border-radius:18px;overflow:hidden;animation:float 5s ease-in-out infinite}
+.card{background:#151515;border:1px solid #333;border-radius:18px;overflow:hidden}
 .card img{width:100%;height:210px;object-fit:cover;display:block;cursor:pointer}
 .card-b{padding:12px}.card-b b{font-size:13px;display:block;min-height:34px}.pr{color:#FFD700;font-size:20px;font-weight:900;margin:6px 0}.tag{font-size:10px;background:#d4af37;color:#000;padding:4px 8px;border-radius:10px;font-weight:900}
 .add{width:100%;background:linear-gradient(90deg,#d4af37,#FFD700);border:none;padding:11px;border-radius:12px;font-weight:900;cursor:pointer}
@@ -38,102 +40,41 @@ header{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.9);backdrop-filte
 .cart{position:fixed;right:10px;top:72px;width:335px;max-width:92vw;background:#111;border:2px solid #d4af37;border-radius:16px;padding:14px;display:none;z-index:99;max-height:85vh;overflow:auto}
 .cart input,.cart select{width:100%;padding:11px;margin:5px 0;border-radius:10px;border:1px solid #444;background:#000;color:#fff}
 .pedir{width:100%;background:#25D366;border:none;padding:14px;border-radius:12px;font-weight:900;font-size:15px;margin-top:8px;cursor:pointer}
-.correo{width:100%;background:linear-gradient(90deg,#0057B8,#00A6FF);border:none;padding:14px;border-radius:12px;font-weight:900;font-size:15px;margin-top:8px;cursor:pointer;color:#fff}
-footer{text-align:center;padding:22px;color:#888;font-size:12px;border-top:1px solid #222}
+.coti{background:#151515;border:2px solid #d4af37;border-radius:20px;padding:20px;margin:20px 12px}
+.coti h2{color:#FFD700;text-align:center;font-size:22px}.coti p{text-align:center;color:#ccc;font-size:13px;margin:8px 0 14px}
+.coti input,.coti textarea{width:100%;padding:13px;margin:6px 0;border-radius:12px;border:1px solid #444;background:#000;color:#fff;font-size:14px}
+.coti textarea{min-height:90px;resize:vertical}
+.btn-coti{width:100%;background:linear-gradient(90deg,#0057B8,#00A6FF);border:none;padding:15px;border-radius:12px;font-weight:900;font-size:16px;color:#fff;cursor:pointer;margin-top:6px}
+footer{background:#B8B8B8;color:#222;text-align:center;padding:24px 14px;font-size:13px}
+footer b{color:#000;font-size:15px}footer a{color:#333}
 </style></head><body>
-<div class="marquee"><div>🔥 ENVÍO GRATIS EN CALDERÓN &nbsp;•&nbsp; 🇪🇨 QUITO - NEW YORK 🇺🇸 &nbsp;•&nbsp; 💰 DESDE $5 &nbsp;•&nbsp; 🚚 ENVÍO A TODO ECUADOR &nbsp;•&nbsp; 🔥 ENVÍO GRATIS EN CALDERÓN &nbsp;•&nbsp; 🇪🇨 QUITO - NEW YORK 🇺🇸 &nbsp;•&nbsp; 💰 DESDE $5 &nbsp;•&nbsp; 🚚 ENVÍO A TODO ECUADOR &nbsp;•&nbsp; </div></div>
+<div class="fondo"></div>
+<div class="marquee"><div>🔥 ENVÍO GRATIS EN CALDERÓN &nbsp;•&nbsp; 🇪🇨 QUITO - NEW YORK 🇺🇸 &nbsp;•&nbsp; 💰 DESDE $5 &nbsp;•&nbsp; 🚚 ENVÍO A TODO ECUADOR &nbsp;•&nbsp; </div></div>
 <header><div style="display:flex;gap:10px;align-items:center"><div class="logo">M🇪🇨</div><div><div class="h-t">MONI'S <span>STORE</span></div><div class="h-s">ROPA AMERICANA • QUITO 🇪🇨 - USA 🇺🇸</div></div></div><button class="cart-btn" onclick="toggleCart()">🛒 Carrito (<span id="nc">0</span>)</button></header>
-<div class="hero"><h1>ROPA AMERICANA<br>QUE SE VE CARA<br>SIN PAGAR CARO</h1><p>Desde $5 en Quito • Directo desde USA 🇺🇸 a Ecuador 🇪🇨 • Calderón GRATIS</p><a class="btn btn-g" href="#tienda">VER ROPA 👇</a><a class="btn btn-w" href="https://wa.me/593985578025?text=Hola%20MONI'S%20STORE%20quiero%20ver%20ropa">HABLAR CON EL BOT 💬</a><div class="badges"><span>🔥 NUEVO INGRESO</span><span>🚚 ENVÍO TODO ECUADOR</span><span>✅ CALDERÓN GRATIS</span><span>⭐ CALIDAD PREMIUM</span></div></div>
+<div class="hero"><img class="hero-img" src="fondo.jpg"><div class="hero-txt"><h1>ROPA AMERICANA<br>QUE SE VE CARA<br>SIN PAGAR CARO</h1><p>Desde $5 en Quito • Directo desde USA 🇺🇸 a Ecuador 🇪🇨 • Calderón GRATIS</p><div><a class="btn btn-g" href="#tienda">VER ROPA 👇</a><a class="btn btn-w" href="https://wa.me/593985578025?text=Hola%20MONI'S%20STORE%20quiero%20ver%20ropa">HABLAR CON EL BOT 💬</a></div><div class="badges"><span>🔥 NUEVO INGRESO</span><span>🚚 ENVÍO TODO ECUADOR</span><span>✅ CALDERÓN GRATIS</span><span>⭐ CALIDAD PREMIUM</span></div></div></div>
 <div id="tienda" class="filtro"><button class="on" onclick="filtrar('todos',this)">Todo</button><button onclick="filtrar('mujer',this)">Mujer</button><button onclick="filtrar('hombre',this)">Hombre</button><button onclick="filtrar('zapatos',this)">Zapatos</button><button onclick="filtrar('usada',this)">Ropa Usada</button></div>
 <div class="sub" id="subUsada"><button onclick="filtrarUsada('usada-mujer',this)">👩 Mujer</button><button onclick="filtrarUsada('usada-hombre',this)">👨 Hombre</button><button onclick="filtrarUsada('usada-ninos',this)">🧒 Niños</button></div>
 <div class="grid" id="grid"></div>
 <div class="foto" id="foto" onclick="this.style.display='none'"><img id="fotoImg"><p id="fotoTxt"></p><button>CERRAR ✕</button></div>
 <div class="cart" id="cart"><h3>🛒 Tu Carrito</h3><div id="items"></div><hr><b>Subtotal: $<span id="sub">0</span></b><br><small>Envío: <span id="envTxt">Calderón GRATIS</span></small><br><b>Total: $<span id="tot">0</span></b><br><br>
-<input id="emailCliente" type="email" placeholder="Tu correo para la cotización Ej: cliente@gmail.com">
 <select id="prov" onchange="calcEnvio()"><option value="Pichincha">Pichincha</option><option value="Guayas">Guayas</option><option value="Azuay">Azuay</option><option value="Otra">Otra Provincia</option></select>
 <input id="sector" placeholder="Sector / Barrio Ej: Calderón" oninput="calcEnvio()"><input id="calles" placeholder="Calle principal y secundaria"><input id="ref" placeholder="Referencia Ej: Frente al parque"><input id="nombre" placeholder="Tu nombre">
 <button class="pedir" onclick="pedirWhatsApp()">PEDIR POR WHATSAPP 🟢</button>
-<button class="correo" onclick="enviarCorreo()">📧 ENVIAR COTIZACIÓN POR CORREO</button>
 <button onclick="vaciar()" style="width:100%;margin-top:8px;background:#333;color:#fff;border:none;padding:10px;border-radius:10px">Vaciar carrito</button></div>
-<footer>MONI'S STORE • Quito 🇪🇨 - New York 🇺🇸<br>Hecho con ❤️ por KDIL LABS<br><a href="admin.html" style="color:#666">Panel Mony</a></footer>
+<div class="coti" id="cotizacion">
+<h2>📋 PIDE TU COTIZACIÓN</h2>
+<p>¿Buscas algo en especial? Escríbenos y te cotizamos sin compromiso.</p>
+<input id="cNombre" placeholder="Nombre *">
+<input id="cCiudad" placeholder="Ciudad * Ej: Quito, Calderón, Guayaquil">
+<textarea id="cDesc" placeholder="Descripción * Ej: Quiero 2 chompas de mujer talla M"></textarea>
+<input id="cContacto" placeholder="Correo electrónico o celular * Ej: cliente@gmail.com o 0991234567">
+<button class="btn-coti" onclick="enviarCotizacion()">📧 ENVIAR COTIZACIÓN</button>
+</div>
+<footer><b>MONI'S STORE</b><br>Quito 🇪🇨 - New York 🇺🇸 • Ropa Americana<br>Envío a todo Ecuador • Calderón GRATIS<br><br>Hecho con ❤️ por KDIL LABS<br><a href="admin.html">Panel Mony</a></footer>
 <script>
 const DEFAULT=[
 {nombre:"Chompa Americana Mujer",precio:15,cat:"mujer",img:"https://images.pexels.com/photos/1082529/pexels-photo-1082529.jpeg?w=600"},
 {nombre:"Jeans Americanos Hombre",precio:18,cat:"hombre",img:"https://images.pexels.com/photos/1082529/pexels-photo-1082529.jpeg?w=600"},
 {nombre:"Zapatos Deportivos",precio:25,cat:"zapatos",img:"https://images.pexels.com/photos/2529148/pexels-photo-2529148.jpeg?w=600"},
 {nombre:"Vestido Usado Mujer - Como Nuevo",precio:8,cat:"usada-mujer",img:"https://images.pexels.com/photos/1537831/pexels-photo-1537831.jpeg?w=600"},
-{nombre:"Camiseta Usada Hombre",precio:5,cat:"usada-hombre",img:"https://images.pexels.com/photos/1521572163474-6864f9cf17ab?w=600"},
-{nombre:"Ropa Usada Niños Pack",precio:7,cat:"usada-ninos",img:"https://images.pexels.com/photos/1471286174890-9c112ffca5b4?w=600"}];
-function getProductos(){
-  try{
-    let s=localStorage.getItem("mony_productos");
-    let p=s?JSON.parse(s):null;
-    if(p && p.length>0) return p;
-    localStorage.setItem("mony_productos", JSON.stringify(DEFAULT));
-  }catch(e){}
-  return DEFAULT;
-}
-let catActual="todos";
-let carrito=[];
-try{carrito=JSON.parse(localStorage.getItem("mony_carrito")||"[]").filter(Boolean)}catch(e){carrito=[]}
-function filtrar(cat,btn){catActual=cat;document.querySelectorAll(".filtro button").forEach(b=>b.classList.remove("on"));if(btn)btn.classList.add("on");let sub=document.getElementById("subUsada");if(cat==="usada"){sub.style.display="flex"}else{sub.style.display="none"}mostrar()}
-function filtrarUsada(cat,btn){catActual=cat;document.querySelectorAll(".sub button").forEach(b=>b.classList.remove("on"));if(btn)btn.classList.add("on");mostrar()}
-function mostrar(){
-  let g=document.getElementById("grid");g.innerHTML="";
-  let all=getProductos();
-  let list=all.filter(p=>catActual==="todos"||p.cat===catActual||(catActual==="usada"&&p.cat.startsWith("usada")));
-  if(list.length===0){g.innerHTML="<p style='grid-column:1/3;text-align:center;padding:30px;color:#ccc'>No hay productos aquí todavía.<br>Dale a Todo para ver todo.</p>";return}
-  list.forEach((p)=>{
-    let idx=all.findIndex(x=>x.nombre===p.nombre && x.precio===p.precio);
-    g.innerHTML+=`<div class="card"><img src="${p.img}" onerror="this.onerror=null;this.src='https://picsum.photos/600/400?random='+${idx}" onclick="verFoto('${p.img}','${p.nombre} - $${p.precio}')"><div class="card-b"><span class="tag">${p.cat.toUpperCase()}</span><b>${p.nombre}</b><div class="pr">$${p.precio}</div><button class="add" onclick="agregar(${idx})">+ AGREGAR AL CARRITO</button></div></div>`
-  })
-}
-function verFoto(img,txt){document.getElementById("fotoImg").src=img;document.getElementById("fotoTxt").innerText=txt;document.getElementById("foto").style.display="flex"}
-function agregar(i){
-  let p=getProductos()[i];
-  if(!p || !p.nombre){alert("Error, recarga la página");return}
-  carrito.push(p);
-  localStorage.setItem("mony_carrito",JSON.stringify(carrito));
-  upd();
-  alert("✅ Agregado: "+p.nombre);
-}
-function upd(){
-  carrito=carrito.filter(Boolean);
-  document.getElementById("nc").innerText=carrito.length;
-  let h="";let s=0;
-  carrito.forEach((p)=>{if(!p||!p.precio)return;s+=Number(p.precio);h+=`<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #333"><span>${p.nombre}</span><b>$${p.precio}</b></div>`});
-  document.getElementById("items").innerHTML=h||"Carrito vacío";
-  document.getElementById("sub").innerText=s;calcEnvio()
-}
-function calcEnvio(){let prov=document.getElementById("prov").value;let sec=(document.getElementById("sector").value||"").toLowerCase();let s=Number(document.getElementById("sub").innerText||0);let e=3;if(sec.includes("calder")){e=0}if(prov!=="Pichincha"&&e!==0){e=5}document.getElementById("envTxt").innerText=e===0?"Calderón GRATIS":"$"+e;document.getElementById("tot").innerText=s+e}
-function toggleCart(){let c=document.getElementById("cart");c.style.display=c.style.display==="block"?"none":"block";upd()}
-function vaciar(){carrito=[];localStorage.setItem("mony_carrito","[]");upd()}
-function datosPedido(){
-  let prov=document.getElementById("prov").value;
-  let sec=document.getElementById("sector").value;
-  let calles=document.getElementById("calles").value;
-  let ref=document.getElementById("ref").value;
-  let nom=document.getElementById("nombre").value;
-  let email=document.getElementById("emailCliente").value;
-  let lista="";carrito.forEach(p=>{lista+=`- ${p.nombre} - $${p.precio}\n`});
-  return {prov,sec,calles,ref,nom,email,lista,total:document.getElementById("tot").innerText};
-}
-function pedirWhatsApp(){
-  if(carrito.length===0){alert("Carrito vacío");return}
-  let d=datosPedido();
-  let t="Hola MONI'S STORE quiero pedir:%0A";
-  carrito.forEach(p=>{t+=`• ${p.nombre} - $${p.precio}%0A`});
-  t+=`%0ATotal: $${d.total}%0AProvincia: ${d.prov}%0ASector: ${d.sec}%0ACalles: ${d.calles}%0AReferencia: ${d.ref}%0ANombre: ${d.nom}`;
-  window.open("https://wa.me/593985578025?text="+t,"_blank");
-}
-function enviarCorreo(){
-  if(carrito.length===0){alert("Carrito vacío");return}
-  let d=datosPedido();
-  let asunto=encodeURIComponent("Cotización MONI'S STORE - "+d.nom);
-  let cuerpo=encodeURIComponent("Hola MONI'S STORE,\n\nQuiero esta cotización:\n\n"+d.lista+"\nTotal: $"+d.total+"\n\nProvincia: "+d.prov+"\nSector: "+d.sec+"\nCalles: "+d.calles+"\nReferencia: "+d.ref+"\nNombre: "+d.nom+"\nCorreo del cliente: "+d.email+"\n\nGracias!");
-  let correoMony="K.a.c.ch_1203@hotmail.com";
-  window.location.href="mailto:"+correoMony+"?subject="+asunto+"&body="+cuerpo;
-  alert("📧 Se abrió tu correo con la cotización lista para K.a.c.ch_1203@hotmail.com. Solo dale a Enviar.");
-}
-mostrar();upd();
-</script></body></html>
+{nombre:"Camiseta Usada Hombre",precio:5
